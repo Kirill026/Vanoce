@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vánoční dílna</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="workshop-atmosphere" aria-hidden="true">
+    <div class="snowfall"></div>
+    <div class="workshop-window">
+      <div class="window-snow"></div>
+      <div class="window-pine pine-one"></div>
+      <div class="window-pine pine-two"></div>
+      <div class="window-stars"><span></span><span></span><span></span></div>
+    </div>
+    <div class="workbench">
+      <div class="workbench-top"></div>
+      <div class="workbench-leg leg-left"></div>
+      <div class="workbench-leg leg-right"></div>
+      <div class="scissors"><span></span></div>
+      <div class="tape-roll"></div>
+    </div>
+    <div class="desk-lamp">
+      <div class="lamp-shade"></div>
+      <div class="lamp-arm"></div>
+      <div class="lamp-base"></div>
+    </div>
+    <div class="garland garland-left">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="garland garland-right">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="workshop-shelf shelf-top">
+      <span class="shelf-box red-box"></span>
+      <span class="shelf-box green-box"></span>
+      <span class="shelf-roll roll-one"></span>
+      <span class="shelf-roll roll-two"></span>
+    </div>
+    <div class="workshop-shelf shelf-bottom">
+      <span class="shelf-box gold-box"></span>
+      <span class="shelf-box blue-box"></span>
+      <span class="shelf-roll roll-three"></span>
+    </div>
+  </div>
+  <main class="game-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Vánoční dílna</p>
+        <h1>Sestav správný dárek</h1>
+      </div>
+      <div class="stats" aria-label="Statistiky hry">
+        <span>Kol.: <strong id="roundCount">1 / 8</strong></span>
+        <span>Body: <strong id="score">0</strong></span>
+        <span>Na dárek: <strong id="roundTimer">01:00</strong></span>
+        <span>Celkem: <strong id="timer">00:00</strong></span>
+        <button id="pauseButton" class="theme-button" type="button" title="Pozastavit hru" aria-label="Pozastavit hru">⏸</button>
+        <button id="themeButton" class="theme-button" type="button" title="Přepnout tmavý motiv" aria-label="Přepnout tmavý motiv">🌙</button>
+      </div>
+    </header>
+
+    <section class="game-board">
+      <aside class="request-card" aria-labelledby="requestTitle">
+        <p class="card-label">Objednávka</p>
+        <h2 id="requestTitle">Nový zákazník</h2>
+
+        <div class="customer-area" aria-label="Zákazník s obrázkem objednávky">
+          <div class="customer" aria-hidden="true">
+            <div class="customer-hat"></div>
+            <div class="customer-head">
+              <span class="customer-eye left"></span>
+              <span class="customer-eye right"></span>
+              <span class="customer-smile"></span>
+            </div>
+            <div class="customer-body"></div>
+          </div>
+
+          <div class="order-note">
+            <div id="orderGift" class="preview-gift">
+              <span class="preview-ribbon"></span>
+              <span class="gift-star star-1">★</span>
+              <span class="gift-star star-2">★</span>
+              <span class="gift-star star-3">★</span>
+              <span class="gift-star star-4">★</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gift-preview" aria-label="Náhled dárku">
+          <div id="previewGift" class="preview-gift">
+            <span class="preview-ribbon"></span>
+            <span class="gift-star star-1">★</span>
+            <span class="gift-star star-2">★</span>
+            <span class="gift-star star-3">★</span>
+            <span class="gift-star star-4">★</span>
+          </div>
+        </div>
+      </aside>
+
+      <section class="assembly-card" aria-labelledby="assemblyTitle">
+        <div class="assembly-heading">
+          <div>
+            <p class="card-label">Dílna</p>
+            <h2 id="assemblyTitle">Vyber 4 vlastnosti</h2>
+          </div>
+          <button id="resetButton" class="icon-button" type="button" title="Vymazat výběr" aria-label="Vymazat výběr">↺</button>
+        </div>
+
+        <div id="categories" class="categories"></div>
+
+        <div class="actions">
+          <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+          <div class="action-buttons">
+            <button id="skipButton" class="skip-button" type="button">Přeskočit</button>
+            <button id="checkButton" class="check-button" type="button">Zkontrolovat dárek</button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="resultModal" class="modal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <div id="resultIcon" class="result-icon">🎄</div>
+      <p class="card-label">Výsledek</p>
+      <h2 id="resultTitle">Dílna je hotová!</h2>
+      <p id="resultText"></p>
+      <div id="finalStats" class="final-stats"></div>
+      <button id="restartButton" class="check-button" type="button">Hrát znovu</button>
+    </section>
+  </div>
+
+  <div id="pauseModal" class="modal" hidden>
+    <section class="modal-card pause-card" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+      <div class="result-icon">⏸️</div>
+      <p class="card-label">Hra pozastavena</p>
+      <h2 id="pauseTitle">Čas čeká</h2>
+      <p>Odpočty i výběr dárku jsou zastavené.</p>
+      <button id="resumeButton" class="check-button" type="button">Pokračovat</button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
